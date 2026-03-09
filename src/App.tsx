@@ -36,6 +36,9 @@ import { BenefitCard } from './components/sales/BenefitCard';
 import { DelayedReveal } from './components/sales/DelayedReveal';
 import { TestimonialCard } from './components/sales/TestimonialCard';
 import { VSLPlayer } from './components/sales/VSLPlayer';
+import { SocialProofNotifications } from './components/sales/SocialProofNotifications';
+import { ScarcityCounter } from './components/sales/ScarcityCounter';
+import { FloatingMobileCTA } from './components/sales/FloatingMobileCTA';
 
 // Constants
 import { COPY } from './constants/copy';
@@ -101,6 +104,7 @@ export default function App() {
             <a href="#ofertas" className="block w-full">
               <Button className="w-full">Começar meu protocolo agora</Button>
             </a>
+            <ScarcityCounter storageKey="vagas_vsl" />
           </div>
 
           {/* 2. Seção de Conscientização */}
@@ -445,6 +449,7 @@ export default function App() {
                         {offer.isVip ? 'Quero o Plano VIP' : 'Quero o Plano Básico'}
                       </Button>
                     </a>
+                    <ScarcityCounter storageKey={`vagas_offer_${idx}`} />
                     
                     <div className="mt-6 flex items-center justify-center gap-4 text-graphite/40">
                       <div className="flex items-center gap-1 text-[10px] font-sans font-bold">
@@ -495,6 +500,8 @@ export default function App() {
           </section>
         </div>
       </DelayedReveal>
+      <SocialProofNotifications />
+      <FloatingMobileCTA />
     </div>
   );
 }
