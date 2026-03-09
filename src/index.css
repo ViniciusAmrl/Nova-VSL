@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  
+  --color-pumpkin: #F27D26;
+  --color-sage: #8DA399;
+  --color-offwhite: #F5F5F0;
+  --color-graphite: #333333;
+}
+
+@layer base {
+  body {
+    @apply bg-offwhite text-graphite font-serif text-[16px] antialiased;
+    background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-sans font-extrabold tracking-tight;
+  }
+}
+
+.whatsapp-bubble {
+  @apply relative bg-white p-4 rounded-2xl shadow-sm border border-black/5 max-w-[85%];
+}
+
+.whatsapp-bubble::after {
+  content: '';
+  @apply absolute top-0 -left-2 w-4 h-4 bg-white border-l border-t border-black/5 rotate-[-45deg] rounded-sm;
+}
+
+.accordion-content {
+  @apply overflow-hidden transition-all duration-300 ease-in-out;
+}

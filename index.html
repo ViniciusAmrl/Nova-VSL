@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FTV81EXREW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-FTV81EXREW');
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Patch JSON.stringify to handle circular structures in DOM elements
+      // This prevents errors from third-party scripts like UTMify when they try to serialize React-managed buttons
+      (function() {
+        const originalStringify = JSON.stringify;
+        JSON.stringify = function(value, replacer, space) {
+          try {
+            return originalStringify(value, replacer, space);
+          } catch (e) {
+            if (e.message.includes('circular structure')) {
+              return originalStringify("[Circular Structure]");
+            }
+            throw e;
+          }
+        };
+      })();
+      
+      window.pixelId = "69ad9e4201594afef6a785a8";
+    </script>
+    <script async defer src="https://cdn.utmify.com.br/scripts/pixel/pixel.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
