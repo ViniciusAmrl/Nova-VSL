@@ -10,7 +10,7 @@ interface TestimonialCardProps {
   verified: boolean;
 }
 
-export const TestimonialCard: React.FC<TestimonialCardProps> = ({
+export const TestimonialCard: React.FC<TestimonialCardProps> = React.memo(({
   text,
   author,
   age,
@@ -22,7 +22,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
     <div className="bg-white p-6 rounded-3xl shadow-sm border border-black/5 flex flex-col gap-4">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-sage/20">
-          <img src={avatar} alt={author} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+          <img src={avatar} alt={author} className="w-full h-full object-cover" referrerPolicy="no-referrer" loading="lazy" />
         </div>
         <div>
           <div className="flex items-start gap-1.5">
@@ -55,4 +55,4 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
       </div>
     </div>
   );
-};
+});

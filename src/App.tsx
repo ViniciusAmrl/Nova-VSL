@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect } from 'react';
+import React, { useMemo } from 'react';
 
 import { 
   CheckCircle2, 
@@ -22,7 +22,6 @@ import {
   MessageCircle,
   Star,
   BadgeCheck,
-  Users
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -36,6 +35,7 @@ import { WhatsAppBubble } from './components/sales/WhatsAppBubble';
 import { BenefitCard } from './components/sales/BenefitCard';
 import { DelayedReveal } from './components/sales/DelayedReveal';
 import { TestimonialCard } from './components/sales/TestimonialCard';
+import { VSLPlayer } from './components/sales/VSLPlayer';
 
 // Constants
 import { COPY } from './constants/copy';
@@ -43,20 +43,8 @@ import { COPY } from './constants/copy';
 const REVEAL_DELAY_SECONDS = 15;
 
 export default function App() {
-  const benefitIcons = [ShieldCheck, Clock, Target, Zap, Droplets];
-  const inclusionIcons = [Video, Calendar, TableIcon, Utensils, BookOpen];
-
-  useEffect(() => {
-    // ConverteAI Player Script
-    const s = document.createElement("script");
-    s.src = "https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js";
-    s.async = true;
-    document.head.appendChild(s);
-    
-    return () => {
-      document.head.removeChild(s);
-    };
-  }, []);
+  const benefitIcons = useMemo(() => [ShieldCheck, Clock, Target, Zap, Droplets], []);
+  const inclusionIcons = useMemo(() => [Video, Calendar, TableIcon, Utensils, BookOpen], []);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -84,18 +72,14 @@ export default function App() {
             </p>
           </div>
           
-          <div 
-            className="mb-6 shadow-2xl rounded-3xl overflow-hidden mx-auto"
-            style={{ maxWidth: '400px' }}
-            dangerouslySetInnerHTML={{ __html: '<div id="ifr_69ae36c1a584f1a405fff6c4_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> <div style="position: relative; padding: 177.77777777777777% 0 0 0;" id="ifr_69ae36c1a584f1a405fff6c4_aspect"> <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_69ae36c1a584f1a405fff6c4" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src=\'https://scripts.converteai.net/5424b261-879a-442a-bd1c-6d611f84f856/players/69ae36c1a584f1a405fff6c4/v4/embed.html\' +(location.search||\'?\') +\'&vl=\' +encodeURIComponent(location.href)"></iframe> </div> </div>' }}
-          />
+          <VSLPlayer playerId="69ae36c1a584f1a405fff6c4" maxWidth="400px" />
 
           <div className="space-y-4">
             <div className="flex items-center justify-center gap-2 text-xs md:text-sm text-graphite/60 font-medium">
               <div className="flex -space-x-2">
                 {[1,2,3].map(i => (
                   <div key={i} className="w-6 h-6 rounded-full border-2 border-white bg-sage/20 overflow-hidden">
-                    <img src={`https://i.pravatar.cc/100?u=${i}`} alt="user" referrerPolicy="no-referrer" />
+                    <img src={`https://i.pravatar.cc/100?u=${i}`} alt="user" referrerPolicy="no-referrer" loading="lazy" />
                   </div>
                 ))}
               </div>
@@ -160,6 +144,7 @@ export default function App() {
                 alt="Compostos Naturais" 
                 className="w-full h-64 object-cover rounded-3xl shadow-lg"
                 referrerPolicy="no-referrer"
+                loading="lazy"
               />
               <div className="absolute -bottom-6 -right-4 bg-pumpkin text-white p-6 rounded-2xl shadow-xl max-w-[200px]">
                 <p className="font-sans font-bold text-sm leading-tight">Compostos naturais que enfraquecem parasitas.</p>
@@ -243,6 +228,7 @@ export default function App() {
                               alt={item.day} 
                               className="w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all" 
                               referrerPolicy="no-referrer" 
+                              loading="lazy"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-graphite/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                             
@@ -330,6 +316,7 @@ export default function App() {
                       alt="Visual do Produto Truque da Abóbora" 
                       className="w-full h-auto"
                       referrerPolicy="no-referrer"
+                      loading="lazy"
                     />
                   </div>
                   

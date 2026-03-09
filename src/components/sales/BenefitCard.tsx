@@ -14,7 +14,7 @@ interface BenefitCardProps {
   index: number;
 }
 
-export const BenefitCard: React.FC<BenefitCardProps> = ({ icon: Icon, title, desc, index }) => {
+export const BenefitCard: React.FC<BenefitCardProps> = React.memo(({ icon: Icon, title, desc, index }) => {
   return (
     <motion.div 
       initial={{ opacity: 0, x: -20 }}
@@ -32,4 +32,4 @@ export const BenefitCard: React.FC<BenefitCardProps> = ({ icon: Icon, title, des
       </div>
     </motion.div>
   );
-};
+});
